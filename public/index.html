@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>MuuiLink by Mujotz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="MuuiLink: bypass link skip move2link, sub2unlock, bicolink, dan sfl.gl dengan cepat.">
+<meta name="theme-color" content="#7c4dff">
+<!-- Opsional: isi dengan alamat API di VPS/HP sendiri, mis. https://api.domainmu.com. Kosong = pakai API di domain yang sama. -->
+<meta name="muui-api" content="">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><span>★ MUUILINK ★ TEMPEL LINK, GAS BYPASS ★ MOVE2LINK ★ SUB2UNLOCK ★ BICOLINK ★ SFL.GL ★ BY MUJOTZ ★ MUUILINK ★ TEMPEL LINK, GAS BYPASS ★ MOVE2LINK ★ SUB2UNLOCK ★ BICOLINK ★ SFL.GL ★ BY MUJOTZ ★</span></div>
+
+<div class="wrap">
+  <header class="hero">
+    <svg class="mascot" viewBox="0 0 100 100" role="img" aria-label="Maskot kucing anime dengan rantai">
+      <polygon points="18,40 20,10 44,26" fill="#7c4dff" stroke="#14112b" stroke-width="4" stroke-linejoin="round"/>
+      <polygon points="82,40 80,10 56,26" fill="#7c4dff" stroke="#14112b" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="50" cy="58" rx="36" ry="32" fill="#fff8ec" stroke="#14112b" stroke-width="4"/>
+      <path d="M16 46 Q50 28 84 46" fill="none" stroke="#14112b" stroke-width="4"/>
+      <rect x="42" y="30" width="16" height="10" rx="5" fill="#c6ff3d" stroke="#14112b" stroke-width="3.5"/>
+      <g class="eye"><ellipse cx="36" cy="58" rx="7" ry="10" fill="#14112b"/><circle cx="38.5" cy="54" r="3" fill="#fff"/></g>
+      <g class="eye"><ellipse cx="64" cy="58" rx="7" ry="10" fill="#14112b"/><circle cx="66.5" cy="54" r="3" fill="#fff"/></g>
+      <ellipse cx="26" cy="70" rx="6" ry="3.5" fill="#ff5fa2" opacity=".75"/>
+      <ellipse cx="74" cy="70" rx="6" ry="3.5" fill="#ff5fa2" opacity=".75"/>
+      <path d="M43 72 Q46.5 77 50 72 Q53.5 77 57 72" fill="none" stroke="#14112b" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>MuuiLink</h1>
+      <span class="byline">by Mujotz</span>
+    </div>
+  </header>
+
+  <!-- ===================== BYPASS ===================== -->
+  <section id="p-bypass" class="panel show" role="tabpanel" aria-labelledby="t-bypass">
+    <div class="card">
+      <span class="tag">Langkah 1</span>
+      <h2>🔗 Tempel link</h2>
+      <div class="chips" id="chips" role="radiogroup" aria-label="Pilih provider">
+        <button type="button" class="chip" role="radio" aria-checked="true" data-p="auto">Auto</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-p="move2link">Move2Link</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-p="sub2unlock">Sub2Unlock</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-p="bicolink">Bicolink</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-p="sflgl">SFL.gl</button>
+      </div>
+      <label class="sr" for="input">Link yang mau di-bypass, satu per baris</label>
+      <textarea id="input" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="https://sfl.gl/PdKKCb&#10;https://bicolink.com/ik2B&#10;(satu link per baris, maksimal 10)"></textarea>
+      <p class="detect" id="detect" aria-live="polite">Belum ada link.</p>
+      <div class="row-btns">
+        <button type="button" class="btn cyan" id="btnPaste">Tempel</button>
+        <button type="button" class="btn lav" id="btnClear">Hapus</button>
+      </div>
+      <button type="button" class="big" id="go">GAS BYPASS!</button>
+    </div>
+    <div id="results" aria-live="polite"></div>
+  </section>
+
+  <!-- ===================== RIWAYAT ===================== -->
+  <section id="p-history" class="panel" role="tabpanel" aria-labelledby="t-history">
+    <div class="card">
+      <span class="tag">Tersimpan di browser</span>
+      <h2>🕘 Riwayat</h2>
+      <div id="historyList"></div>
+      <button type="button" class="btn pink" id="btnWipe">Hapus semua riwayat</button>
+    </div>
+  </section>
+
+  <!-- ===================== INFO ===================== -->
+  <section id="p-info" class="panel" role="tabpanel" aria-labelledby="t-info">
+    <div class="card">
+      <span class="tag">Provider</span>
+      <h2>🧩 Yang didukung</h2>
+      <ul class="plist">
+        <li><b>Move2Link</b><span>move2link.co, go.move2link.co, siendu.com, atau token. Ada hitung mundur anti-bot (6 sampai 12 detik per langkah), jadi tunggu sebentar.</span></li>
+        <li><b>Sub2Unlock</b><span>Hanya jalur cepat. Kalau situs memasang Cloudflare, link tidak bisa diproses di server ini.</span></li>
+        <li><b>Bicolink</b><span>Butuh sekitar 8 sampai 15 detik. Situs ini sering menolak server cloud, jadi hasilnya bisa gagal.</span></li>
+        <li><b>SFL.gl</b><span>Biasanya selesai dalam 2 sampai 6 detik.</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>📖 Cara pakai</h2>
+      <ol class="steps">
+        <li>Salin link skip, lalu tempel di kolom. Boleh banyak link, satu per baris.</li>
+        <li>Biarkan provider di <b>Auto</b>. Pilih manual kalau yang kamu tempel hanya kode pendek.</li>
+        <li>Tekan <b>GAS BYPASS!</b> dan tunggu sampai kartu hasil berwarna hijau.</li>
+        <li>Salin atau buka link tujuannya.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>🙌 Kredit</h2>
+      <p class="plain">Protokol bypass berasal dari script move2link, sub2unlock, bicolink, dan sfl.gl milik Mujotz. MuuiLink hanya membungkusnya jadi web.</p>
+    </div>
+  </section>
+</div>
+
+<nav aria-label="Navigasi utama"><div class="in" role="tablist">
+  <button type="button" role="tab" id="t-bypass" aria-selected="true" data-tab="bypass"><span class="ic">🚀</span>Bypass</button>
+  <button type="button" role="tab" id="t-history" aria-selected="false" data-tab="history"><span class="ic">🕘</span>Riwayat</button>
+  <button type="button" role="tab" id="t-info" aria-selected="false" data-tab="info"><span class="ic">📖</span>Info</button>
+</div></nav>
+
+<div id="toast" role="status"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

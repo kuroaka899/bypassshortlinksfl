@@ -1,0 +1,15 @@
+{
+  "name": "muuilink",
+  "version": "1.0.0",
+  "description": "MuuiLink by Mujotz - bypass skip link (move2link, sub2unlock, bicolink, sfl.gl)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev.js",
+    "start": "node dev.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}
